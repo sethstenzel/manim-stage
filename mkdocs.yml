@@ -95,6 +95,8 @@ nav:
           - kb/tutorials/multi-scene-lesson.md
           - kb/tutorials/feature-lessons.md
           - kb/tutorials/dns-spoofing.md
+          - kb/tutorials/dns-tunneling.md
+          - kb/tutorials/rogue-dhcp.md
       - What's new: kb/whats-new.md
       - Changelog: changelog.md
   - Features:

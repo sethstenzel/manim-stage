@@ -63,6 +63,8 @@ A local, offline reference for **every manim-stage feature and how to use it**, 
 | [Themed multi-scene lesson](tutorials/multi-scene-lesson.md) | Three scenes, one theme, signals, inspector edit, composed with transitions; restyle without code edits |
 | [Narrated bubble sort](tutorials/narrated-bubble-sort.md) | End-to-end lesson: narration, cues, AnimatedCode; re-time to a new take without touching Python |
 | [DNS spoofing explained](tutorials/dns-spoofing.md) | Animated explainer of DNS cache poisoning: normal lookup, forged-reply race, redirected victim, defenses; cues, chapters, a Signal TTL, theme |
+| [DNS tunneling explained](tutorials/dns-tunneling.md) | Animated explainer of data smuggled out in DNS queries and commands back in answers, and how defenders spot it |
+| [Rogue DHCP servers explained](tutorials/rogue-dhcp.md) | Animated explainer of a rogue DHCP server winning the offer race and redirecting a client's gateway and DNS; DHCP snooping and other defenses |
 | [Feature lessons](tutorials/feature-lessons.md) | Thirteen short lessons, one per feature (signals, flow, code, cues, sound, theme, inspector, transitions, camera, slides, demo parameters, text, algorithms), based on Manim gallery and Motion Canvas guide examples |
 
 ### Reference
@@ -108,7 +110,7 @@ A local, offline reference for **every manim-stage feature and how to use it**, 
 | Tweak a colour visually and keep it reproducible | [Inspector → exposed properties](manim-stage/inspector.md#how-it-works) |
 | Change the look of every scene at once (accent colour, fonts) | [Project theme](manim-stage/project.md) |
 | Drive several mobjects from one piece of state | [Signals](manim-stage/signals.md#quick-start) |
-| Explain a network protocol or attack with animated diagrams | [Tutorial: DNS spoofing explained](tutorials/dns-spoofing.md) |
+| Explain a network protocol or attack with animated diagrams | Tutorials: [DNS spoofing](tutorials/dns-spoofing.md), [DNS tunneling](tutorials/dns-tunneling.md), [rogue DHCP](tutorials/rogue-dhcp.md) |
 | Learn a feature from a short, runnable example | [Feature lessons](tutorials/feature-lessons.md) |
 | Build a multi-scene lesson with one look | [Tutorial: themed multi-scene lesson](tutorials/multi-scene-lesson.md) |
 | Build a narrated lesson end to end | [Tutorial: narrated bubble sort](tutorials/narrated-bubble-sort.md) |
