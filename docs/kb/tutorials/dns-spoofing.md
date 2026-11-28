@@ -69,6 +69,7 @@ The forged replies use `FadeIn(p, shift=...)` inside `sequence(...)`, which fade
 
 ## Related
 
+- [DNS tunneling explained](dns-tunneling.md) and [rogue DHCP servers explained](rogue-dhcp.md): two more network-security explainers.
 - [HTTP request example](../../../examples/third_party/http_request/): another protocol explainer, using `SequenceDiagram` and `AnimatedCode`.
 - [Educational helpers](../manim-stage/edu.md): `SequenceDiagram` for message-sequence charts.
 - [Themed multi-scene lesson](multi-scene-lesson.md).

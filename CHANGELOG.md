@@ -7,6 +7,7 @@ All notable changes. Detailed, dated notes live in [`docs/kb/whats-new.md`](docs
 ### Added
 - **Feature lessons** (`examples/lessons/`): one short lesson per main feature, based on Manim gallery and Motion Canvas guide examples, rendered in CI.
 - **DNS spoofing explainer** (`examples/dns_spoofing/`): an animated walkthrough of DNS cache poisoning and its defenses.
+- **DNS tunneling explainer** (`examples/dns_tunneling/`) and **rogue DHCP explainer** (`examples/rogue_dhcp/`): two more animated network-security walkthroughs.
 
 ### Fixed
 - The determinism scan no longer flags a seeded `np.random.default_rng(n)`.

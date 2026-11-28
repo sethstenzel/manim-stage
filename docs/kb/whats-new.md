@@ -2,6 +2,11 @@
 
 Newest first. One entry per feature PR or upstream sync. Each entry lists what is new, what changed and what was removed, with links to KB pages.
 
+## 2026-11-28 — DNS tunneling and rogue DHCP explainers
+
+- **New:** [`examples/dns_tunneling/`](../../examples/dns_tunneling/): a graphical explainer of DNS tunneling (data hidden in query names, commands in TXT answers) and how it's detected. Walkthrough: [DNS tunneling explained](tutorials/dns-tunneling.md).
+- **New:** [`examples/rogue_dhcp/`](../../examples/rogue_dhcp/): a graphical explainer of a rogue DHCP server winning the offer race, what the bad lease does, and DHCP snooping. Walkthrough: [Rogue DHCP servers explained](tutorials/rogue-dhcp.md).
+
 ## 2026-11-28 — feature lessons and a DNS spoofing explainer
 
 - **New:** [feature lessons](tutorials/feature-lessons.md) in `examples/lessons/`: thirteen short lessons, one per main feature, each showing how to use the feature and how to animate with it:
