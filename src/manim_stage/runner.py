@@ -246,6 +246,8 @@ def _main(argv: list[str] | None = None) -> int:
             if cfg.is_file() and cfg.resolve() not in deps:
                 deps.append(cfg.resolve())
             pixel_settings = {k: v for k, v in settings.items() if k != "media_dir"}
+            if os.environ.get("MANIM_STAGE_STYLE"):  # a style override changes pixels
+                pixel_settings["style"] = os.environ["MANIM_STAGE_STYLE"]
             revision = revision_key(
                 args.file,
                 args.scene,

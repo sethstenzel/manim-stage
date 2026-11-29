@@ -1,0 +1,33 @@
+{
+  "schema": "manim_stage.style",
+  "version": 1,
+  "name": "pulp-comic",
+  "title": "Pulp sci-fi comic",
+  "description": "1950s newsprint comic: cream paper, deep-space blue, teal, marigold and red spot colours, heavy display lettering and typewriter captions.",
+  "colors": {
+    "background": "#E8D8B0",
+    "text": "#1A1A22",
+    "primary": "#2F8C9B",
+    "secondary": "#7A4E9A",
+    "accent": "#F2B530",
+    "highlight": "#F2B530",
+    "success": "#3C8D4E",
+    "warning": "#E8742A",
+    "error": "#CC2F2A",
+    "muted": "#8A7759",
+    "paper": "#FBF3DE",
+    "ink": "#1A1A22",
+    "space": "#1F2D4D"
+  },
+  "fonts": {
+    "text": ["Rockwell", "Georgia", "DejaVu Serif"],
+    "heading": ["Showcard Gothic", "Impact", "Anton", "Bebas Neue", "DejaVu Sans"],
+    "label": {"fonts": ["Rockwell", "Georgia", "DejaVu Serif"], "weight": "BOLD"},
+    "script": {"fonts": ["Comic Sans MS", "Segoe Print", "DejaVu Sans"], "weight": "BOLD"},
+    "mono": {"fonts": ["Courier New", "DejaVu Sans Mono", "Liberation Mono"], "weight": "BOLD"}
+  },
+  "texture": {
+    "grain": {"density": 0.6, "light": 0.0, "dark": 0.08, "dark_color": "ink"}
+  },
+  "code_style": "friendly"
+}

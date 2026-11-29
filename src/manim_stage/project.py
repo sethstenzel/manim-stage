@@ -17,6 +17,10 @@ Plain ``manim render`` reads the same file, so CLI, Studio and CI agree.
 A :class:`~manim_stage.scene.StageScene` also applies the theme's ``background`` and
 default ``font`` (for ``Text``/``MarkupText``) when it starts, and restores Manim's
 defaults when it ends.
+
+A theme can start from a reusable **style** (``"style": "retro-poster"``; see
+:mod:`manim_stage.styles`): the style supplies the palette, font roles, texture and
+code/TeX defaults, and the project's own values override them key by key.
 """
 
 from __future__ import annotations
@@ -55,6 +59,9 @@ class ProjectError(ValueError):
     pass
 
 
+_INHERITABLE = ("code_font", "code_style", "tex_template")
+
+
 @dataclass
 class Theme:
     colors: dict[str, str] = field(default_factory=lambda: dict(DEFAULT_COLORS))
@@ -62,6 +69,32 @@ class Theme:
     code_font: str | None = None  # AnimatedCode font (None: bundled JetBrains Mono)
     code_style: str | None = None  # Pygments style for AnimatedCode (None: monokai)
     tex_template: str | None = None  # MathTex/Tex template name (typography.tex_templates)
+    style: str | None = None  # the style template this theme starts from (styles.get)
+    fonts: dict[str, Any] = field(default_factory=dict)  # role -> styles.FontRole
+    texture: dict[str, Any] | None = None  # laid over every frame by StageScene
+    # what the style (over DEFAULT_COLORS) supplies; to_dict() writes only the changes
+    inherited: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+
+    def font_role(self, role: str) -> Any:
+        """The :class:`~manim_stage.styles.FontRole` for ``role`` (``text``, ``heading``,
+        ``label``, ``script``, ``mono``…); a role the style lacks falls back to ``text``."""
+        from .styles import FontRole
+
+        if role == "text" and self.font:
+            return FontRole([self.font])
+        if role in self.fonts:
+            return self.fonts[role]
+        if role != "text":
+            return self.font_role("text")
+        return FontRole([])
+
+    def font_for(self, role: str = "text") -> str:
+        """The installed font to use for ``role`` (``""`` = Pango's default)."""
+        return self.font_role(role).name
+
+    def text_kwargs(self, role: str = "text") -> dict[str, Any]:
+        """``Text(..., **theme.text_kwargs("heading"))``: font, slant and weight of a role."""
+        return self.font_role(role).text_kwargs()
 
     def color(self, name: str) -> str:
         try:
@@ -82,10 +115,26 @@ class Theme:
         return self.colors.get("background", DEFAULT_COLORS["background"])
 
     def to_dict(self) -> dict[str, Any]:
-        d: dict[str, Any] = {"colors": dict(self.colors)}
-        for k in ("font", "code_font", "code_style", "tex_template"):
-            if getattr(self, k):
+        """The theme as stored in project.json: with a style, only what differs from it."""
+        inh = self.inherited
+        d: dict[str, Any] = {}
+        if self.style:
+            d["style"] = self.style
+            base = inh.get("colors", DEFAULT_COLORS)
+            d["colors"] = {k: v for k, v in self.colors.items() if base.get(k) != v}
+        else:
+            d["colors"] = dict(self.colors)
+        if self.font:
+            d["font"] = self.font
+        for k in _INHERITABLE:
+            if getattr(self, k) and getattr(self, k) != inh.get(k):
                 d[k] = getattr(self, k)
+        style_fonts = inh.get("fonts", {})
+        own = {r: f.to_json() for r, f in self.fonts.items() if style_fonts.get(r) != f}
+        if own:
+            d["fonts"] = own
+        if self.texture != inh.get("texture"):
+            d["texture"] = self.texture if self.texture else False
         return d
 
 
@@ -142,16 +191,16 @@ def load(path: str | os.PathLike[str]) -> Project:
         d = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         raise ProjectError(f"{path} is not valid JSON: {e}") from e
+    return from_dict(d, path)
+
+
+def from_dict(d: dict[str, Any], path: str | os.PathLike[str]) -> Project:
+    """A :class:`Project` from a project document (as stored at ``path``)."""
+    path = Path(path)
+    root = path.parent.parent
     if d.get("schema") != SCHEMA or d.get("version") != VERSION:
         raise ProjectError(f"{path}: not a manim-stage project file v{VERSION}")
-    t = d.get("theme", {})
-    theme = Theme(
-        {**DEFAULT_COLORS, **t.get("colors", {})},
-        t.get("font"),
-        t.get("code_font"),
-        t.get("code_style"),
-        t.get("tex_template"),
-    )
+    theme = parse_theme(d.get("theme", {}), root, where=str(path))
     variables = {}
     for name, v in d.get("variables", {}).items():
         if v.get("type") not in VAR_TYPES:
@@ -165,6 +214,57 @@ def load(path: str | os.PathLike[str]) -> Project:
         if k not in ("schema", "version", "settings", "theme", "variables")
     }
     return Project(root, path, theme, variables, d.get("settings", {}), extra)
+
+
+def style_base(style: str | None, root: str | os.PathLike[str] | None) -> dict[str, Any]:
+    """What a theme inherits from ``style``: colours (over DEFAULT_COLORS), font roles,
+    texture and code/TeX defaults. No style: Manim's defaults only."""
+    if not style:
+        return {"colors": dict(DEFAULT_COLORS), "fonts": {}, "texture": None}
+    from . import styles
+
+    try:
+        st = styles.get(style, root)
+    except styles.StyleError as e:
+        raise ProjectError(str(e)) from None
+    base: dict[str, Any] = {
+        "colors": {**DEFAULT_COLORS, **st.colors},
+        "fonts": dict(st.fonts),
+        "texture": st.texture,
+        "path": st.path,
+    }
+    for k in _INHERITABLE:
+        base[k] = getattr(st, k)
+    return base
+
+
+def parse_theme(
+    t: dict[str, Any],
+    root: str | os.PathLike[str] | None,
+    *,
+    where: str = "theme",
+    style: str | None = None,
+) -> Theme:
+    """A :class:`Theme` from project.json's ``theme`` object. ``style`` replaces the
+    object's own style choice (as ``MANIM_STAGE_STYLE`` does)."""
+    from .styles import StyleError, parse_fonts
+
+    name = style or t.get("style") or None
+    base = style_base(name, root)
+    try:
+        own_fonts = parse_fonts(t.get("fonts"), where)
+    except StyleError as e:
+        raise ProjectError(str(e)) from None
+    texture = t.get("texture", base["texture"])
+    return Theme(
+        {**base["colors"], **t.get("colors", {})},
+        t.get("font"),
+        *(t.get(k) or base.get(k) for k in _INHERITABLE),
+        name,
+        {**base["fonts"], **own_fonts},
+        texture or None,
+        base,
+    )
 
 
 def save(project: Project) -> Path:
@@ -219,13 +319,31 @@ _CACHE: dict[Path, tuple[float, Project]] = {}
 USED: dict[str, Variable] = {}  # variables read during this process (reported to the Studio)
 
 
+def _mtime(path: Path | None) -> float:
+    try:
+        return path.stat().st_mtime if path else -1.0
+    except OSError:
+        return -1.0
+
+
 def current(anchor: str | os.PathLike[str] | None = None) -> Project:
-    """The project of the scene being rendered (nearest ``.manim-stage/project.json``)."""
+    """The project of the scene being rendered (nearest ``.manim-stage/project.json``).
+
+    ``MANIM_STAGE_STYLE=<name>`` replaces the project's style for this process."""
     path = project_file(anchor).resolve()
-    mtime = path.stat().st_mtime if path.exists() else -1.0
+    override = os.environ.get("MANIM_STAGE_STYLE") or None
     cached = _CACHE.get(path)
-    if cached is None or cached[0] != mtime:
-        cached = (mtime, load(path))
+    if cached is not None:
+        sig, proj = cached
+        if sig != (_mtime(path), override, _mtime(proj.theme.inherited.get("path"))):
+            cached = None
+    if cached is None:
+        proj = load(path)
+        if override:
+            raw = proj.to_dict().get("theme", {})
+            proj.theme = parse_theme(raw, proj.root, where=str(path), style=override)
+        sig = (_mtime(path), override, _mtime(proj.theme.inherited.get("path")))
+        cached = (sig, proj)
         _CACHE[path] = cached
     return cached[1]
 
@@ -341,9 +459,10 @@ def apply_theme(scene: Any, th: Theme) -> Any:
     with contextlib.suppress(Exception):
         old_bg = scene.camera.background_color
         scene.camera.background_color = th.background
-    if th.font:
-        Text.set_default(font=th.font)
-        MarkupText.set_default(font=th.font)
+    font = th.font or (th.font_for("text") if "text" in th.fonts else None)
+    if font:
+        Text.set_default(font=font)
+        MarkupText.set_default(font=font)
     if th.tex_template:
         from .typography import tex_template
 
@@ -352,7 +471,7 @@ def apply_theme(scene: Any, th: Theme) -> Any:
         Tex.set_default(tex_template=template)
 
     def restore() -> None:
-        if th.font:
+        if font:
             Text.set_default()
             MarkupText.set_default()
         if th.tex_template:

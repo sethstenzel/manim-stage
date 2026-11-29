@@ -96,6 +96,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "style": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "description": "Style template the theme starts from (manim_stage.styles; style.schema.json). The theme's own keys override the style's."
+        },
         "colors": {
           "type": "object",
           "propertyNames": {
@@ -104,7 +109,8 @@
           "additionalProperties": {
             "type": "string",
             "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
-          }
+          },
+          "description": "Semantic colours. With a style, only the ones that differ from it."
         },
         "font": {
           "type": "string"
@@ -118,6 +124,21 @@
         "tex_template": {
           "type": "string",
           "description": "MathTex/Tex template: default, simple, ctex, threeb1b, or font:<TexFontTemplates name>"
+        },
+        "fonts": {
+          "$ref": "style.schema.json#/$defs/FontRoles",
+          "description": "Font roles that override the style's (text, heading, label, script, mono, ...)"
+        },
+        "texture": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "$ref": "style.schema.json#/$defs/Texture"
+            }
+          ],
+          "description": "false turns the style's texture off; an object replaces it"
         }
       }
     },

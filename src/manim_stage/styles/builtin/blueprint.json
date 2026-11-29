@@ -1,0 +1,32 @@
+{
+  "schema": "manim_stage.style",
+  "version": 1,
+  "name": "blueprint",
+  "title": "Blueprint",
+  "description": "Engineering drawing: Prussian-blue paper, white and pale-cyan linework, condensed labels and a technical monospace.",
+  "colors": {
+    "background": "#173A6B",
+    "text": "#F2F6FA",
+    "primary": "#9FD3F2",
+    "secondary": "#6FB1DE",
+    "accent": "#FFE38A",
+    "highlight": "#FFFFFF",
+    "success": "#A6E3B8",
+    "warning": "#FFC27A",
+    "error": "#FF8A80",
+    "muted": "#8FA9C7",
+    "paper": "#F2F6FA",
+    "ink": "#0E2748"
+  },
+  "fonts": {
+    "text": ["Segoe UI", "Helvetica Neue", "DejaVu Sans"],
+    "heading": {"fonts": ["Bahnschrift", "Arial Narrow", "DejaVu Sans Condensed", "DejaVu Sans"], "weight": "BOLD"},
+    "label": ["Bahnschrift", "Arial Narrow", "DejaVu Sans Condensed", "DejaVu Sans"],
+    "script": {"fonts": ["Segoe Print", "Ink Free", "DejaVu Sans"], "slant": "ITALIC"},
+    "mono": ["Consolas", "DejaVu Sans Mono", "Liberation Mono"]
+  },
+  "texture": {
+    "grain": {"density": 0.5, "light": 0.05, "dark": 0.1, "light_color": "paper"}
+  },
+  "code_style": "native"
+}

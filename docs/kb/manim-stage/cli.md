@@ -19,6 +19,7 @@ manim-stage timeline lesson.py Intro      # every play/wait/section/sound with t
 manim-stage timeline lesson.py Intro --json > intro.timeline.json
 manim-stage doctor                        # what this machine can render
 manim-stage cache                         # preview cache size; --clear to empty it
+manim-stage style list                    # style templates; use / save / show one
 ```
 
 The same functions are callable from Python:
@@ -57,6 +58,7 @@ assert main(["timeline", "cli_demo.py", "Hello"]) == 0
 | `assets FILE… [--json]` | Lists the [assets](assets.md) the scene files use (images, SVGs, sounds, narration files, audio clips, fonts), resolved like Manim does. Exits 1 if any are missing. |
 | `compose SPEC.sequence.json [-q QUALITY]` | Renders each scene of a [sequence](transitions.md#quick-start-joining-scenes) with `manim render` and joins them with overlapping transitions (fade, slide, wipe); frame-exact, audio aligned. |
 | `cache [--clear] [--cache-dir DIR]` | Shows the preview frame cache's size, or empties it. |
+| `style list\|show\|use\|save [NAME] [-p DIR]` | [Style templates](styles.md) for the project that contains `DIR` (default: the current folder):<br>• `list` shows them, with `*` on the one in use;<br>• `show NAME` prints one (`--fonts` adds the fonts each role resolves to);<br>• `use NAME` sets it in `project.json` and drops overrides (`--keep-overrides` keeps them; `use none` removes the style);<br>• `save NAME` writes the current theme as a style (`--user` saves to your user folder, `--force` replaces one). |
 
 `--version` prints the manim-stage version.
 

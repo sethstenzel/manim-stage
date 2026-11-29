@@ -68,5 +68,6 @@ self.play(
 
 ## Related
 
+- [DNS tunneling as a retro space poster](dns-tunneling-retro.md): the same story, drawn with the `retro-poster` style.
 - [DNS spoofing explained](dns-spoofing.md) and [rogue DHCP servers explained](rogue-dhcp.md): the other network-security explainers.
 - [Educational helpers](../manim-stage/edu.md): `SequenceDiagram` for message-sequence charts.

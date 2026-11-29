@@ -194,3 +194,33 @@ Record of decisions required by the spec (§3, §12.9). Status: Proposed → Acc
   - broken docs are caught in review;
   - no extra steps for maintainers.
 - **Known risk:** Material for MkDocs reaches end of life on 2027-05-05. Its successor, Zensical, reads `mkdocs.yml`; migrate before then. The hooks are small and would need porting.
+
+## ADR-0015 — Style templates: data files plus a drawing kit
+
+- **Status:** Accepted (2026-11-29). Owner request: a way to apply visual style templates easily, documented, as a feature, and in the editor. It followed the retro-poster DNS tunneling example, whose look the owner approved.
+- **Decision:**
+  - **A style is data:** a JSON file (`manim_stage.style` v1) with:
+    - a palette;
+    - font roles (lists of fonts to try, with slant and weight);
+    - an optional texture;
+    - code and TeX defaults.
+
+    No code runs from a style file, so sharing or importing one is safe.
+  - **A project opts in** with `theme.style` in `project.json`. Values layer in this order: `DEFAULT_COLORS`, then the style, then the project's own keys. With a style, the project stores only its differences, so editing a style file updates every project that uses it. Without a style, the file format and behaviour don't change.
+  - **Lookup order:** `.manim-stage/styles/` (project), then `MANIM_STAGE_STYLES` or `~/.manim-stage/styles/` (user), then the built-in styles. `MANIM_STAGE_STYLE` overrides the choice for one process; it is part of the frame-cache key.
+  - **Drawing stays code:** `manim_stage.styles.kit` holds plain helpers that read the theme (role text, layered lettering, flat and two-tone shapes, wobble, cards, stars, grain, halftone). A scene's own pictures (rockets, saucers) stay in the scene.
+  - **Texture:** `StageScene` adds the style's texture as a foreground mobject. Scenes opt out with `use_style_texture = False`; projects with `"texture": false`.
+  - **Editor:** the Project tab picks a style and applies it through the existing undoable `project.json` edit. **Save as style…** and **Import…** write validated files into `.manim-stage/styles/`. The CLI has the same operations.
+- **Rationale:**
+  - Data files can be diffed and reviewed, and are safe to exchange.
+  - Font fallback lists solve "which fonts are on this machine" without bundling fonts.
+  - Storing only overrides keeps a style live rather than copied.
+  - Reusing the theme means every existing `project.theme()` user benefits.
+- **Rejected:**
+  - Styles as Python modules (they run code, and can't be edited in the Studio).
+  - Copying the full palette into every project (a change to the style would never reach it).
+  - A camera-level texture (it would mean monkeypatching Manim's renderer).
+- **Limits:**
+  - no style inheritance;
+  - the texture is fixed to the frame (moving and 3D cameras aren't handled);
+  - only drawing that uses theme names and roles changes with the style.

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sethstenzel/manim-stage/docs/schemas/style.schema.json",
+  "title": "manim-stage style template v1",
+  "description": "A reusable look (ADR-0015): `<name>.json` in `.manim-stage/styles/`, the user style folder (MANIM_STAGE_STYLES or ~/.manim-stage/styles) or manim_stage/styles/builtin. Status: implemented (manim_stage.styles).",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "manim_stage.style"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "description": "matches the file name"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "colors": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+      }
+    },
+    "fonts": {
+      "$ref": "#/$defs/FontRoles"
+    },
+    "texture": {
+      "$ref": "#/$defs/Texture"
+    },
+    "code_style": {
+      "type": "string",
+      "description": "Pygments style for AnimatedCode"
+    },
+    "code_font": {
+      "type": "string"
+    },
+    "tex_template": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "FontRoles": {
+      "type": "object",
+      "description": "Role (text, heading, label, script, mono, or your own) -> fonts to try in order",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "fonts"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "fonts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "slant": {
+                "enum": [
+                  "NORMAL",
+                  "ITALIC",
+                  "OBLIQUE"
+                ]
+              },
+              "weight": {
+                "enum": [
+                  "THIN",
+                  "ULTRALIGHT",
+                  "LIGHT",
+                  "BOOK",
+                  "NORMAL",
+                  "MEDIUM",
+                  "SEMIBOLD",
+                  "BOLD",
+                  "ULTRABOLD",
+                  "HEAVY",
+                  "ULTRAHEAVY"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "Texture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grain": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "1 = 4500 specks of each tone on a 16:9 frame"
+                },
+                "light": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "dark": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "light_color": {
+                  "type": "string"
+                },
+                "dark_color": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "seed": {
+                  "type": "integer"
+                }
+              }
+            }
+          ]
+        },
+        "halftone": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "corner": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "step": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rmax": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "reach": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

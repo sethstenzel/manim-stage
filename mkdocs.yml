@@ -96,6 +96,7 @@ nav:
           - kb/tutorials/feature-lessons.md
           - kb/tutorials/dns-spoofing.md
           - kb/tutorials/dns-tunneling.md
+          - kb/tutorials/dns-tunneling-retro.md
           - kb/tutorials/rogue-dhcp.md
       - What's new: kb/whats-new.md
       - Changelog: changelog.md
@@ -120,6 +121,7 @@ nav:
           - kb/manim-stage/animated-code.md
           - kb/manim-stage/signals.md
           - kb/manim-stage/project.md
+          - kb/manim-stage/styles.md
           - kb/manim-stage/transitions.md
           - kb/manim-stage/edu.md
           - kb/manim-stage/demo-params.md

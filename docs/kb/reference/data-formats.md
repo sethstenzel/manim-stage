@@ -14,6 +14,7 @@ These are the JSON contracts between the runner, the editor and project files. E
 | Scene sequence (v1) | `*.sequence.json` | Available ([scene transitions](../manim-stage/transitions.md)) |
 | Exposed properties (`manim_stage.properties` v1) | `.manim-stage/properties.json` | Available ([inspector](../manim-stage/inspector.md)) |
 | Project (`manim_stage.project` v1) | `.manim-stage/project.json` | Available ([project theme and variables](../manim-stage/project.md)) |
+| Style (`manim_stage.style` v1) | `.manim-stage/styles/<name>.json`, `~/.manim-stage/styles/<name>.json` | Available ([style templates](../manim-stage/styles.md)) |
 | Audio clips (`manim_stage.audio` v1) | `.manim-stage/audio.json` | Available ([audio workspace](../manim-stage/audio.md)) |
 | Cues (`manim_stage.cues` v1) | `.manim-stage/cues.json` | Available ([named cues](../manim-stage/cues.md)) |
 | Project (`manim_stage.project` v1) | `.manim-stage/project.json` | Planned (draft) |

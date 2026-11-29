@@ -1,0 +1,8 @@
+{
+  "schema": "manim_stage.project",
+  "version": 1,
+  "theme": {
+    "style": "retro-poster",
+    "colors": {}
+  }
+}
