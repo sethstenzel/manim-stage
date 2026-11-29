@@ -12,6 +12,7 @@ never replaces ``manim render``: exports are plain Manim renders (see ``export``
     manim-stage assets lesson.py ...       check images, SVGs, sounds, fonts (exit 1 if missing)
     manim-stage compose lesson.sequence.json  render scenes, join them with transitions
     manim-stage cache [--clear]            frame-cache size / clear it
+    manim-stage style list|show|use|save   style templates (palette, fonts, texture)
 """
 
 from __future__ import annotations
@@ -252,6 +253,66 @@ def cmd_compose(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_style(args: argparse.Namespace) -> int:
+    from . import project as pj
+    from . import styles as st
+
+    path = pj.project_file(Path(args.project).resolve() / "__scene__.py")
+    root = path.parent.parent
+    if args.action != "list" and not args.name:
+        print(f"error: style {args.action} needs a style name", file=sys.stderr)
+        return 2
+    try:
+        if args.action == "list":
+            current = pj.load(path).theme.style
+            for name, style in st.available(root).items():
+                mark = "*" if name == current else " "
+                print(f"{mark} {name:<18} {style.origin:<8} {style.title}")
+            return 0
+        if args.action == "show":
+            style = st.get(args.name, root)
+            print(json.dumps(style.to_dict(), indent=2, ensure_ascii=False))
+            if args.fonts:
+                for role, f in style.fonts.items():
+                    print(f"# {role}: {f.name or '(default font)'}", file=sys.stderr)
+            return 0
+        proj = pj.load(path)
+        d = proj.to_dict()
+        theme = d.setdefault("theme", {})
+        if args.action == "use":
+            name = None if args.name == "none" else args.name
+            base = pj.style_base(name, root)  # fails early on an unknown style
+            colors = theme.get("colors", {})
+            own = {k: v for k, v in colors.items() if k not in base["colors"]}
+            if args.keep_overrides:
+                own = dict(colors)
+            else:
+                for k in ("font", "fonts", "code_font", "code_style", "tex_template", "texture"):
+                    theme.pop(k, None)
+            theme["colors"] = own if name else {**base["colors"], **own}
+            theme.pop("style", None)
+            if name:
+                theme["style"] = name
+            pj.write_dict(path, d)
+            print(f"{path}: theme now uses style {name!r}" if name else f"{path}: no style")
+            return 0
+        if args.action == "save":
+            name = st.slug(args.name)
+            folder = st.user_dir() if args.user else st.project_dir(root)
+            target = folder / f"{name}.json"
+            if target.exists() and not args.force:
+                print(f"error: {target} exists (use --force to replace it)", file=sys.stderr)
+                return 1
+            style = st.from_theme(proj.theme, name, title=args.title or args.name)
+            st.write_file(target, style)
+            print(f"wrote {target}")
+            return 0
+    except (pj.ProjectError, st.StyleError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="manim-stage", description="Motion Canvas-class authoring for Manim"
@@ -322,6 +383,25 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("spec", type=Path, help="a .sequence.json file (see docs)")
     p.add_argument("-q", "--quality", default=None, help="Manim quality preset (default: spec's)")
     p.set_defaults(func=cmd_compose, file=None)
+    p = sub.add_parser("style", help="list, show, use or save style templates")
+    p.add_argument("action", choices=["list", "show", "use", "save"])
+    p.add_argument(
+        "name",
+        nargs="?",
+        default="",
+        help="style name (show, use, save; use none to drop the style)",
+    )
+    p.add_argument(
+        "-p", "--project", default=".", help="a folder in the project (default: current)"
+    )
+    p.add_argument("--title", help="save: the style's display title")
+    p.add_argument("--user", action="store_true", help="save to the user style folder")
+    p.add_argument("--force", action="store_true", help="save: replace an existing style")
+    p.add_argument(
+        "--keep-overrides", action="store_true", help="use: keep the project's own colours"
+    )
+    p.add_argument("--fonts", action="store_true", help="show: print the fonts each role uses")
+    p.set_defaults(func=cmd_style, file=None)
     p = sub.add_parser("cache", help="show or clear the preview frame cache")
     p.add_argument("--clear", action="store_true")
     p.add_argument("--cache-dir", type=Path, default=None)

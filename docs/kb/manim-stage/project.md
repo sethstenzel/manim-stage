@@ -47,6 +47,7 @@ print(project.USED["speed"].value)   # 2.0
 - **`code_font` / `code_style`:** defaults for [AnimatedCode](animated-code.md) (any Pygments style).
 - **`tex_template`:** the default TeX template for `MathTex`/`Tex`: `default`, `simple`, `ctex`, `threeb1b` or `font:<TexFontTemplates name>`. See [Text and LaTeX](text-latex.md).
 - **`StageScene` applies it:** the scene uses the theme's `background` and `font` when it starts and restores Manim's defaults when it ends.
+- **`style`:** the [style template](styles.md) the theme starts from, such as `"retro-poster"`. The style supplies the palette, the font roles (`theme.font_for("heading")`, `theme.text_kwargs("script")`), a texture and code/TeX defaults; the theme's own keys override them. With a style, only the colours that differ from it are saved.
 
 **Variables** (`project.var(name, default, *, min, max, options, type, description)`):
 - **Value:** the value from `project.json` if set, else your `default`. Reading a variable is the explicit opt-in that makes it editable in the Studio (spec F07).
@@ -69,4 +70,5 @@ Schema: `docs/schemas/project.schema.json` (see [data formats](../reference/data
 
 ## Related
 
+- [Style templates](styles.md): reusable looks for the theme.
 - [Signals](signals.md), [AnimatedCode](animated-code.md), [Studio editor](studio-editor.md), [Motion Canvas equivalents](../reference/motion-canvas-equivalents.md).

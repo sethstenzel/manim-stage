@@ -1,0 +1,32 @@
+{
+  "schema": "manim_stage.style",
+  "version": 1,
+  "name": "chalkboard",
+  "title": "Chalkboard",
+  "description": "A classroom slate: green-black board, chalk white, soft pastel chalk colours, hand-lettered headings and a dusty texture.",
+  "colors": {
+    "background": "#1F2B24",
+    "text": "#ECEDE6",
+    "primary": "#8FC8E8",
+    "secondary": "#A9DDC4",
+    "accent": "#F6E27A",
+    "highlight": "#F7B9C4",
+    "success": "#B5DB8C",
+    "warning": "#F5B97A",
+    "error": "#F08A8A",
+    "muted": "#9AA59C",
+    "paper": "#ECEDE6",
+    "ink": "#121A15"
+  },
+  "fonts": {
+    "text": ["Segoe Print", "Comic Sans MS", "DejaVu Sans"],
+    "heading": {"fonts": ["Ink Free", "Segoe Print", "Comic Sans MS", "DejaVu Sans"], "weight": "BOLD"},
+    "label": ["Segoe Print", "Comic Sans MS", "DejaVu Sans"],
+    "script": ["Ink Free", "Segoe Script", "DejaVu Sans"],
+    "mono": ["Consolas", "DejaVu Sans Mono", "Liberation Mono"]
+  },
+  "texture": {
+    "grain": {"density": 1.2, "light": 0.06, "dark": 0.15, "light_color": "paper", "size": [0.003, 0.01]}
+  },
+  "code_style": "lightbulb"
+}

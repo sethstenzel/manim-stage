@@ -8,6 +8,8 @@ All notable changes. Detailed, dated notes live in [`docs/kb/whats-new.md`](docs
 - **Feature lessons** (`examples/lessons/`): one short lesson per main feature, based on Manim gallery and Motion Canvas guide examples, rendered in CI.
 - **DNS spoofing explainer** (`examples/dns_spoofing/`): an animated walkthrough of DNS cache poisoning and its defenses.
 - **DNS tunneling explainer** (`examples/dns_tunneling/`) and **rogue DHCP explainer** (`examples/rogue_dhcp/`): two more animated network-security walkthroughs.
+- **Style templates** (`manim_stage.styles`): reusable looks (palette, font roles with fallbacks, print texture, code/TeX defaults) chosen with `theme.style` in `project.json`. Four are built in (`retro-poster`, `pulp-comic`, `blueprint`, `chalkboard`); you can add your own per project or per user. Also adds a Studio Project-tab **Style** section (Use, Save as style…, Import…), the `manim-stage style` command, `MANIM_STAGE_STYLE`, the `styles.kit` drawing helpers, and a style texture layer in `StageScene`.
+- **Retro-poster DNS tunneling explainer** (`examples/dns_tunneling_retro/`) and a **style gallery** (`examples/styles/`).
 
 ### Fixed
 - The determinism scan no longer flags a seeded `np.random.default_rng(n)`.

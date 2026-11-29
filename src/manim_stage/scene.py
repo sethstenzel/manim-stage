@@ -64,6 +64,10 @@ class StageMixin:
     """Adds ``cue()`` (and later manim-stage APIs) to a Manim ``Scene`` subclass."""
 
     _stage_resolver_obj: CueResolver | None = None
+    #: Lay the project style's texture (e.g. print grain) over every frame. Set to
+    #: ``False`` on a scene class to opt out; the layer is ``self.stage_texture``.
+    use_style_texture: bool = True
+    stage_texture: Any = None
 
     # -- cues -------------------------------------------------------------------------
 
@@ -229,7 +233,21 @@ class StageMixin:
             anchor = None
         self.stage_project = project.current(anchor)
         self._stage_restore_theme = project.apply_theme(self, self.stage_project.theme)
+        self._stage_add_texture()
         self._stage_add_audio_clips()
+
+    def _stage_add_texture(self) -> None:
+        """The style's texture as a foreground layer (ADR-0015), kept above everything."""
+        self.stage_texture = None
+        theme = self.stage_project.theme
+        if not (self.use_style_texture and theme.texture):
+            return
+        from .styles.kit import texture_layer
+
+        layer = texture_layer(theme)
+        if layer is not None:
+            self.stage_texture = layer
+            self.add_foreground_mobjects(layer)  # type: ignore[attr-defined]
 
     def _stage_add_audio_clips(self) -> None:
         """Add the scene's audio-workspace clips as plain ``add_sound`` calls.

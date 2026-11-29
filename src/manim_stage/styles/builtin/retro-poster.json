@@ -1,0 +1,33 @@
+{
+  "schema": "manim_stage.style",
+  "version": 1,
+  "name": "retro-poster",
+  "title": "Retro space poster",
+  "description": "Mid-century space-age screen print: charcoal sky, cream, dusty red, faded teal and ochre; flat two-tone shapes, slab-serif lettering on offset shadows, brush-script accents, print grain.",
+  "colors": {
+    "background": "#262B33",
+    "text": "#E9D3A6",
+    "primary": "#7DB5BC",
+    "secondary": "#5B8FA8",
+    "accent": "#DDA65E",
+    "highlight": "#E9D3A6",
+    "success": "#86AE86",
+    "warning": "#D98A4E",
+    "error": "#C4555A",
+    "muted": "#948C7C",
+    "paper": "#E9D3A6",
+    "ink": "#1C2026",
+    "sky": "#313843"
+  },
+  "fonts": {
+    "text": ["Century Gothic", "Gill Sans MT", "DejaVu Sans"],
+    "heading": {"fonts": ["Rockwell", "Georgia", "DejaVu Serif"], "weight": "BOLD"},
+    "label": {"fonts": ["Agency FB", "Bahnschrift", "DejaVu Sans Condensed", "DejaVu Sans"], "weight": "BOLD"},
+    "script": {"fonts": ["Brush Script MT", "Segoe Script", "Lucida Handwriting", "URW Chancery L"], "slant": "ITALIC"},
+    "mono": {"fonts": ["Courier New", "DejaVu Sans Mono", "Liberation Mono"], "weight": "BOLD"}
+  },
+  "texture": {
+    "grain": {"density": 1.0, "light": 0.07, "dark": 0.2, "light_color": "paper"}
+  },
+  "code_style": "gruvbox-dark"
+}

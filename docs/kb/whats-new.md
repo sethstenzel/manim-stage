@@ -2,6 +2,33 @@
 
 Newest first. One entry per feature PR or upstream sync. Each entry lists what is new, what changed and what was removed, with links to KB pages.
 
+## 2026-11-29 — style templates
+
+- **New:** [style templates](manim-stage/styles.md): reusable looks you apply to a whole project.
+  - **A style is one JSON file** with:
+    - a palette;
+    - font roles (`text`, `heading`, `label`, `script`, `mono`), each a list of fonts that falls back to what's installed;
+    - an optional texture laid over every frame (print grain, halftone);
+    - code and TeX defaults.
+  - **Built in:** `retro-poster`, `pulp-comic`, `blueprint` and `chalkboard`.
+  - **Project choice:** set `"style"` in `.manim-stage/project.json`. The project's own colours override the style's, and only those differences are saved.
+  - **Your own styles:** add them to `.manim-stage/styles/` (per project) or `~/.manim-stage/styles/` (for every project).
+- **New:** the Studio's **Project** tab has a **Style** section:
+  - pick a style, see its swatches, then press **Use** and **Apply** (undoable);
+  - **Style texture** turns the texture on or off;
+  - **Save as style…** turns the current theme into a reusable style;
+  - **Import…** copies a style file into the project.
+- **New:** `manim-stage style list | show | use | save` on the command line, and `MANIM_STAGE_STYLE=<name>` to try a style for one render without changing any file.
+- **New:** `manim_stage.styles.kit` drawing helpers that follow the style:
+  - text in a font role;
+  - layered poster lettering and drop-shadow text;
+  - flat fills, two-tone shading and hand-cut edges;
+  - cards, stars, grain and halftone.
+- **New:** `StageScene` lays the style's texture over every frame (`self.stage_texture`). Opt out with `use_style_texture = False`.
+- **New:** [`examples/dns_tunneling_retro/`](../../examples/dns_tunneling_retro/): the DNS tunneling explainer drawn as retro space posters, with the `retro-poster` style. Walkthrough: [DNS tunneling as a retro space poster](tutorials/dns-tunneling-retro.md).
+- **New:** [`examples/styles/`](../../examples/styles/): one scene that renders in every style.
+- **Changed:** `project.json` accepts `theme.style`, `theme.fonts` and `theme.texture` (schema updated; new `style.schema.json`). Projects without a style behave exactly as before.
+
 ## 2026-11-28 — DNS tunneling and rogue DHCP explainers
 
 - **New:** [`examples/dns_tunneling/`](../../examples/dns_tunneling/): a graphical explainer of DNS tunneling (data hidden in query names, commands in TXT answers) and how it's detected. Walkthrough: [DNS tunneling explained](tutorials/dns-tunneling.md).
