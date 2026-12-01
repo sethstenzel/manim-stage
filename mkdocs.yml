@@ -88,6 +88,7 @@ plugins:
 nav:
   - Home: index.md
   - Get started:
+      - Getting started: getting-started.md
       - Installing and releasing: release.md
       - Migration guide: migration-guide.md
       - Tutorials:
