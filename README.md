@@ -26,6 +26,8 @@ uv run manim-stage doctor                  # check Manim, Cairo, fonts, LaTeX, F
 uv run manim-stage studio path/to/lesson.py  # open the Studio editor
 ```
 
+New project, step by step (scene file, Studio, style): [docs/getting-started.md](docs/getting-started.md).
+
 Without uv: `pip install "manim-stage[studio] @ ." "manim @ git+https://github.com/ManimCommunity/manim@<commit from upstreams.json>"`.
 
 Other commands, all documented in the [CLI page](docs/kb/manim-stage/cli.md):

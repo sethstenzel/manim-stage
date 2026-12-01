@@ -2,6 +2,10 @@
 
 Newest first. One entry per feature PR or upstream sync. Each entry lists what is new, what changed and what was removed, with links to KB pages.
 
+## 2026-11-30 — getting-started guide
+
+- **New:** [Getting started](../getting-started.md): from an empty folder to a styled scene in the Studio. It covers the scene file, opening the Studio, picking a style in the Project tab, saving your own style, and the same steps on the command line.
+
 ## 2026-11-29 — style templates
 
 - **New:** [style templates](manim-stage/styles.md): reusable looks you apply to a whole project.

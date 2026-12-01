@@ -16,6 +16,7 @@ Manim's terms and concepts are kept throughout.
 | I want to… | Go to |
 |---|---|
 | Install manim-stage | [Installing and releasing](release.md) |
+| Start a new project in the Studio and give it a style | [Getting started](getting-started.md) |
 | Open my existing Manim scenes in the editor | [Migration guide → from Manim](migration-guide.md#from-manim) |
 | Move over from Motion Canvas | [Migration guide → from Motion Canvas](migration-guide.md#from-motion-canvas) |
 | Build a narrated lesson end to end | [Tutorial: narrated bubble sort](kb/tutorials/narrated-bubble-sort.md) |
